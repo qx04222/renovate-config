@@ -1,0 +1,61 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "$comment": "Central Renovate preset for qx04222/* production repos. Edit here, all consumers pick up automatically. Each consumer repo's .github/renovate.json just does { extends: ['github>qx04222/renovate-config'] }.",
+
+  "extends": [
+    "config:recommended",
+    ":timezone(America/Toronto)",
+    ":semanticCommits",
+    ":semanticCommitTypeAll(deps)"
+  ],
+
+  "labels": ["dependencies"],
+
+  "schedule": ["before 9am on Monday"],
+
+  "prHourlyLimit": 4,
+  "prConcurrentLimit": 10,
+  "rebaseWhen": "behind-base-branch",
+
+  "packageRules": [
+    {
+      "description": "Auto-merge patch updates. Renovate's GitHub App merges directly via its installation token; this works on free private repos (unlike GitHub's platformAutomerge feature).",
+      "matchUpdateTypes": ["patch"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "labels": ["dependencies", "patch"]
+    },
+    {
+      "description": "Group all patch updates into a single PR per ecosystem to reduce PR noise.",
+      "matchUpdateTypes": ["patch"],
+      "groupName": "patch dependencies"
+    },
+    {
+      "description": "Auto-merge github-actions updates monthly (low risk).",
+      "matchManagers": ["github-actions"],
+      "automerge": true,
+      "automergeType": "pr",
+      "schedule": ["before 9am on the first day of the month"]
+    },
+    {
+      "description": "Minor updates: open PR, label for review.",
+      "matchUpdateTypes": ["minor"],
+      "labels": ["dependencies", "minor"]
+    },
+    {
+      "description": "Major updates: open PR, label clearly for careful review.",
+      "matchUpdateTypes": ["major"],
+      "labels": ["dependencies", "major"]
+    }
+  ],
+
+  "vulnerabilityAlerts": {
+    "description": "Security patches: open PR immediately, label, auto-merge.",
+    "labels": ["security"],
+    "automerge": true
+  },
+
+  "dependencyDashboard": true,
+  "dependencyDashboardLabels": ["dependencies", "dashboard"]
+}
