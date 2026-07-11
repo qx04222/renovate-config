@@ -1,5 +1,11 @@
 # renovate-config
 
+> **⚠️ RETIRED 2026-07-10.** Renovate never produced a single PR across the fleet
+> (the central preset was never wired into consumer repos), while Dependabot +
+> the Fleet Medic hourly heal pipeline did all the real work. The fleet is now
+> standardized on **Dependabot** (see `~/automation/dependabot-rollout/`).
+> This repo is archived for reference only.
+
 Central [Renovate](https://docs.renovatebot.com/) preset for `qx04222/*` production repos.
 
 ## How consumer repos use it
